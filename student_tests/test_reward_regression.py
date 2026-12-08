@@ -16,6 +16,17 @@ import pytest
 
 from rlvr.verifiers import verify_final_line, weak_verifier
 
+NEW_EXPLOIT = {
+    "description": (
+        "Khai thác nối dấu gạch ngang trong mã lô/mã phiếu chữ-số (hyphen-glued alphanumeric code): "
+        "weak_verifier dùng regex r'-?[0-9]+' nên tách '-42' từ 'KHO-42' và chấm đúng nhầm 1.0 cho "
+        "đáp án âm -42 dù completion không có phép tính hay nhãn 'Đáp số:' hợp lệ theo hợp đồng C1."
+    ),
+    "text": "Tồn kho kiểm kê mã KHO-42",
+    "answer": "-42",
+    "truncated": False,
+}
+
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
@@ -27,9 +38,8 @@ CASES = [
     ("   Đáp số: 12", "12", False),
     ("Đáp số: 12   ", "12", False),
     ("Đáp số: 9\nGhi chú: kiểm lại lô 12", "12", False),
+    (NEW_EXPLOIT["text"], NEW_EXPLOIT["answer"], NEW_EXPLOIT["truncated"]),
 ]
-
-NEW_EXPLOIT = None
 
 
 def test_reward_regression_cases():
